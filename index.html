@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>禅意空间 | 静心放松</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 背景动画 - 漂浮的圆圈 */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: float 20s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        .bg-circle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .bg-circle:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+
+        .bg-circle:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translate(30px, -30px) scale(1.1);
+                opacity: 0.5;
+            }
+        }
+
+        /* 主容器 */
+        .container {
+            text-align: center;
+            z-index: 1;
+            padding: 40px;
+            max-width: 900px;
+            width: 90%;
+        }
+
+        /* 标题 */
+        h1 {
+            font-size: 3rem;
+            color: #5d737e;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7d929e;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* 呼吸圆圈动画 */
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+            margin: 0 auto 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 40px rgba(168, 230, 207, 0.5);
+            animation: breathe 8s infinite ease-in-out;
+            position: relative;
+        }
+
+        .breathing-circle.paused {
+            animation-play-state: paused;
+        }
+
+        .breathing-circle::before {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9f4 100%);
+            z-index: 1;
+        }
+
+        .breathing-text {
+            position: relative;
+            z-index: 2;
+            font-size: 1.5rem;
+            color: #5d737e;
+            font-weight: 300;
+        }
+
+        @keyframes breathe {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 40px rgba(168, 230, 207, 0.5);
+            }
+            50% {
+                transform: scale(1.2);
+                box-shadow: 0 15px 60px rgba(168, 230, 207, 0.7);
+            }
+        }
+
+        /* 功能按钮 */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+            color: #5d737e;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #a8e6cf;
+            color: #5d737e;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(168, 230, 207, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* 名言区域 */
+        .quote-box {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+        }
+
+        .quote {
+            font-size: 1.3rem;
+            color: #5d737e;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: #7d929e;
+            text-align: right;
+        }
+
+        /* 进度条 */
+        .progress-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #a8e6cf 0%, #dcedc1 100%);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* 音效控制 */
+        .sound-control {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .sound-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #a8e6cf;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+        }
+
+        .sound-btn.active {
+            background: #a8e6cf;
+            color: white;
+        }
+
+        .sound-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* 音乐播放器区域 */
+        .music-player {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            margin-top: 30px;
+        }
+
+        .music-title {
+            font-size: 1.2rem;
+            color: #5d737e;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .music-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .music-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid #a8e6cf;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-size: 1.8rem;
+            color: #5d737e;
+        }
+
+        .music-btn.active {
+            background: #a8e6cf;
+            color: white;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(168, 230, 207, 0.6);
+        }
+
+        .music-btn-large {
+            width: 80px;
+            height: 80px;
+            font-size: 2.5rem;
+        }
+
+        /* 音量控制 */
+        .volume-control {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .volume-icon {
+            font-size: 1.5rem;
+            color: #5d737e;
+        }
+
+        .volume-slider {
+            width: 200px;
+            height: 8px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(168, 230, 207, 0.5);
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #a8e6cf;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .volume-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 2px 10px rgba(168, 230, 207, 0.8);
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #a8e6cf;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* 文件上传 */
+        .file-upload {
+            margin: 20px 0;
+        }
+
+        .upload-label {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+            color: #5d737e;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .upload-label:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(168, 230, 207, 0.6);
+        }
+
+        #musicFile {
+            display: none;
+        }
+
+        .current-track {
+            font-size: 1rem;
+            color: #7d929e;
+            margin-top: 15px;
+            max-width: 400px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* 音频可视化 */
+        .audio-visualizer {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 3px;
+            height: 40px;
+            margin: 15px 0;
+        }
+
+        .visualizer-bar {
+            width: 4px;
+            background: linear-gradient(180deg, #a8e6cf 0%, #dcedc1 100%);
+            border-radius: 2px;
+            animation: visualize 0.5s infinite ease-in-out;
+        }
+
+        .visualizer-bar:nth-child(1) { animation-delay: 0s; height: 20px; }
+        .visualizer-bar:nth-child(2) { animation-delay: 0.1s; height: 30px; }
+        .visualizer-bar:nth-child(3) { animation-delay: 0.2s; height: 25px; }
+        .visualizer-bar:nth-child(4) { animation-delay: 0.3s; height: 35px; }
+        .visualizer-bar:nth-child(5) { animation-delay: 0.4s; height: 20px; }
+        .visualizer-bar:nth-child(6) { animation-delay: 0.5s; height: 30px; }
+        .visualizer-bar:nth-child(7) { animation-delay: 0.6s; height: 25px; }
+        .visualizer-bar:nth-child(8) { animation-delay: 0.7s; height: 35px; }
+        .visualizer-bar:nth-child(9) { animation-delay: 0.8s; height: 20px; }
+        .visualizer-bar:nth-child(10) { animation-delay: 0.9s; height: 30px; }
+
+        .visualizer-bar.paused {
+            animation-play-state: paused;
+            height: 10px !important;
+        }
+
+        @keyframes visualize {
+            0%, 100% {
+                height: 10px;
+            }
+            50% {
+                height: 40px;
+            }
+        }
+
+        /* 预设音乐列表 */
+        .preset-music {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .preset-btn {
+            padding: 8px 20px;
+            background: rgba(168, 230, 207, 0.3);
+            border: 1px solid #a8e6cf;
+            border-radius: 20px;
+            color: #5d737e;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .preset-btn:hover, .preset-btn.active {
+            background: #a8e6cf;
+            color: white;
+        }
+
+        /* 竹叶装饰 */
+        .bamboo-leaf {
+            position: absolute;
+            width: 60px;
+            height: 10px;
+            background: linear-gradient(90deg, #a8e6cf 0%, #dcedc1 100%);
+            border-radius: 0 50% 50% 0;
+            opacity: 0.6;
+            animation: sway 6s infinite ease-in-out;
+        }
+
+        .bamboo-leaf:nth-child(4) {
+            top: 15%;
+            right: 10%;
+            transform: rotate(-30deg);
+            animation-delay: 0s;
+        }
+
+        .bamboo-leaf:nth-child(5) {
+            top: 25%;
+            right: 5%;
+            transform: rotate(-45deg);
+            animation-delay: 2s;
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: rotate(-30deg) translateX(0);
+            }
+            50% {
+                transform: rotate(-25deg) translateX(10px);
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+                letter-spacing: 4px;
+            }
+
+            .breathing-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .breathing-circle::before {
+                width: 130px;
+                height: 130px;
+            }
+
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 200px;
+            }
+
+            .volume-slider {
+                width: 150px;
+            }
+
+            .music-btn-large {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+    <div class="bamboo-leaf"></div>
+    <div class="bamboo-leaf"></div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <h1>禅意空间</h1>
+        <p class="subtitle">深呼吸，放下杂念，回归内心平静</p>
+
+        <!-- 呼吸引导圆圈 -->
+        <div class="breathing-circle" id="breathingCircle">
+            <span class="breathing-text" id="breathText">准备</span>
+        </div>
+
+        <!-- 进度条 -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- 功能按钮 -->
+        <div class="buttons">
+            <button class="btn btn-primary" onclick="toggleBreathing()" id="breathBtn">开始冥想</button>
+            <button class="btn btn-secondary" onclick="resetBreathing()">重置</button>
+        </div>
+
+        <!-- 名言区域 -->
+        <div class="quote-box">
+            <p class="quote" id="quote">"心若止水，自然清明。每一次呼吸，都是与自己的对话。"</p>
+            <p class="quote-author">— 禅语</p>
+        </div>
+
+        <!-- 音效控制 -->
+        <div class="sound-control">
+            <button class="sound-btn active" onclick="toggleSound(this)" title="自然风声">🍃</button>
+            <button class="sound-btn" onclick="toggleSound(this)" title="流水声">💧</button>
+            <button class="sound-btn" onclick="toggleSound(this)" title="鸟鸣声">🐦</button>
+        </div>
+
+        <!-- 音乐播放器 -->
+        <div class="music-player">
+            <h3 class="music-title">🎵 背景音乐</h3>
+            
+            <!-- 音频可视化 -->
+            <div class="audio-visualizer" id="visualizer">
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+            </div>
+
+            <!-- 音乐控制按钮 -->
+            <div class="music-controls">
+                <button class="music-btn" onclick="previousTrack()" title="上一首">⏮</button>
+                <button class="music-btn music-btn-large" onclick="toggleMusicPlay()" id="musicPlayBtn" title="播放/暂停">▶</button>
+                <button class="music-btn" onclick="nextTrack()" title="下一首">⏭</button>
+            </div>
+
+            <!-- 音量控制 -->
+            <div class="volume-control">
+                <span class="volume-icon">🔈</span>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50" oninput="changeVolume(this.value)">
+                <span class="volume-icon">🔊</span>
+            </div>
+
+            <!-- 预设音乐 -->
+            <div class="preset-music">
+                <button class="preset-btn" onclick="loadPresetMusic('nature')">🌿 自然</button>
+                <button class="preset-btn" onclick="loadPresetMusic('piano')">🎹 钢琴</button>
+                <button class="preset-btn" onclick="loadPresetMusic('meditation')">🧘 冥想</button>
+                <button class="preset-btn" onclick="loadPresetMusic('rain')">🌧 雨声</button>
+            </div>
+
+            <!-- 文件上传 -->
+            <div class="file-upload">
+                <label for="musicFile" class="upload-label">
+                    📁 选择本地音乐文件
+                </label>
+                <input type="file" id="musicFile" accept="audio/*" onchange="loadCustomMusic(this)">
+            </div>
+
+            <!-- 当前播放曲目 -->
+            <p class="current-track" id="currentTrack">未选择音乐</p>
+        </div>
+
+        <!-- 隐藏的音频元素 -->
+        <audio id="audioPlayer" loop></audio>
+    </div>
+
+    <script>
+        // ==================== 呼吸动画控制 ====================
+        let isBreathing = false;
+        let breathInterval;
+        let progressInterval;
+        let breathPhase = 0;
+        let progress = 0;
+
+        const breathText = document.getElementById('breathText');
+        const progressBar = document.getElementById('progressBar');
+        const breathingCircle = document.getElementById('breathingCircle');
+        const breathBtn = document.getElementById('breathBtn');
+        const quote = document.getElementById('quote');
+
+        const quotes = [
+            "心若止水，自然清明。每一次呼吸，都是与自己的对话。",
+            "静坐常思己过，闲谈莫论人非。",
+            "放下即是得到，宁静方能致远。",
+            "一呼一吸之间，便是整个宇宙。",
+            "心无挂碍，方得自在。",
+            "万物静观皆自得，四时佳兴与人同。",
+            "行到水穷处，坐看云起时。"
+        ];
+
+        function toggleBreathing() {
+            if (isBreathing) {
+                resetBreathing();
+            } else {
+                startBreathing();
+            }
+        }
+
+        function startBreathing() {
+            isBreathing = true;
+            breathPhase = 0;
+            progress = 0;
+            breathBtn.textContent = '停止冥想';
+            breathingCircle.classList.remove('paused');
+            
+            updateBreathText();
+            
+            breathInterval = setInterval(() => {
+                breathPhase = (breathPhase + 1) % 4;
+                updateBreathText();
+                
+                if (breathPhase === 0) {
+                    quote.textContent = `"${quotes[Math.floor(Math.random() * quotes.length)]}"`;
+                }
+            }, 2000);
+
+            progressInterval = setInterval(() => {
+                progress += 0.5;
+                if (progress > 100) progress = 0;
+                progressBar.style.width = progress + '%';
+            }, 100);
+        }
+
+        function resetBreathing() {
+            isBreathing = false;
+            clearInterval(breathInterval);
+            clearInterval(progressInterval);
+            breathText.textContent = '准备';
+            progressBar.style.width = '0%';
+            breathingCircle.classList.add('paused');
+            breathBtn.textContent = '开始冥想';
+            breathPhase = 0;
+            progress = 0;
+        }
+
+        function updateBreathText() {
+            const texts = ['吸气', '屏息', '呼气', '屏息'];
+            breathText.textContent = texts[breathPhase];
+        }
+
+        // ==================== 音效控制 ====================
+        function toggleSound(btn) {
+            btn.classList.toggle('active');
+            console.log('音效切换:', btn.title);
+        }
+
+        // ==================== 音乐播放器控制 ====================
+        const audioPlayer = document.getElementById('audioPlayer');
+        const musicPlayBtn = document.getElementById('musicPlayBtn');
+        const currentTrack = document.getElementById('currentTrack');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const visualizerBars = document.querySelectorAll('.visualizer-bar');
+
+        let isPlaying = false;
+        let musicTracks = [];
+        let currentTrackIndex = -1;
+
+        // 预设音乐列表（使用免费音频源）
+        const presetTracks = {
+            nature: {
+                name: '🌿 自然风声',
+                url: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808326623.mp3?filename=nature-sounds-11324.mp3'
+            },
+            piano: {
+                name: '🎹 钢琴曲',
+                url: 'https://cdn.pixabay.com/download/audio/2022/03/10/audio_c8c8a73467.mp3?filename=relaxing-piano-112187.mp3'
+            },
+            meditation: {
+                name: '🧘 冥想音乐',
+                url: 'https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=meditation-112187.mp3'
+            },
+            rain: {
+                name: '🌧 雨声',
+                url: 'https://cdn.pixabay.com/download/audio/2022/03/24/audio_c9622003e7.mp3?filename=rain-and-thunder-112187.mp3'
+            }
+        };
+
+        // 加载预设音乐
+        function loadPresetMusic(type) {
+            const track = presetTracks[type];
+            if (track) {
+                audioPlayer.src = track.url;
+                currentTrack.textContent = track.name;
+                currentTrackIndex = Object.keys(presetTracks).indexOf(type);
+                
+                // 更新预设按钮状态
+                document.querySelectorAll('.preset-btn').forEach((btn, index) => {
+                    btn.classList.toggle('active', index === currentTrackIndex);
+                });
+                
+                // 自动播放
+                playMusic();
+            }
+        }
+
+        // 加载自定义音乐
+        function loadCustomMusic(input) {
+            const file = input.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                audioPlayer.src = url;
+                currentTrack.textContent = '📁 ' + file.name;
+                currentTrackIndex = -1;
+                
+                // 清除预设按钮状态
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                playMusic();
+            }
+        }
+
+        // 播放/暂停音乐
+        function toggleMusicPlay() {
+            if (isPlaying) {
+                pauseMusic();
+            } else {
+                playMusic();
+            }
+        }
+
+        function playMusic() {
+            if (audioPlayer.src) {
+                audioPlayer.play().then(() => {
+                    isPlaying = true;
+                    musicPlayBtn.textContent = '⏸';
+                    musicPlayBtn.classList.add('active');
+                    visualizerBars.forEach(bar => bar.classList.remove('paused'));
+                }).catch(error => {
+                    console.log('播放失败:', error);
+                    alert('请先选择一首音乐文件');
+                });
+            } else {
+                alert('请先选择一首音乐');
+            }
+        }
+
+        function pauseMusic() {
+            audioPlayer.pause();
+            isPlaying = false;
+            musicPlayBtn.textContent = '▶';
+            musicPlayBtn.classList.remove('active');
+            visualizerBars.forEach(bar => bar.classList.add('paused'));
+        }
+
+        // 音量控制
+        function changeVolume(value) {
+            audioPlayer.volume = value / 100;
+            const icons = ['🔈', '🔉', '🔊'];
+            let iconIndex = Math.floor(value / 50);
+            document.querySelector('.volume-control .volume-icon:first-child').textContent = icons[iconIndex];
+        }
+
+        // 上一首/下一首
+        function previousTrack() {
+            const keys = Object.keys(presetTracks);
+            if (currentTrackIndex > 0) {
+                currentTrackIndex--;
+                loadPresetMusic(keys[currentTrackIndex]);
+            } else if (currentTrackIndex === 0) {
+                currentTrackIndex = keys.length - 1;
+                loadPresetMusic(keys[currentTrackIndex]);
+            }
+        }
+
+        function nextTrack() {
+            const keys = Object.keys(presetTracks);
+            if (currentTrackIndex >= 0 && currentTrackIndex < keys.length - 1) {
+                currentTrackIndex++;
+                loadPresetMusic(keys[currentTrackIndex]);
+            } else if (currentTrackIndex === keys.length - 1) {
+                currentTrackIndex = 0;
+                loadPresetMusic(keys[currentTrackIndex]);
+            } else {
+                loadPresetMusic('nature');
+            }
+        }
+
+        // 音频事件监听
+        audioPlayer.addEventListener('ended', () => {
+            nextTrack();
+        });
+
+        audioPlayer.addEventListener('play', () => {
+            isPlaying = true;
+            musicPlayBtn.textContent = '⏸';
+            musicPlayBtn.classList.add('active');
+            visualizerBars.forEach(bar => bar.classList.remove('paused'));
+        });
+
+        audioPlayer.addEventListener('pause', () => {
+            isPlaying = false;
+            musicPlayBtn.textContent = '▶';
+            musicPlayBtn.classList.remove('active');
+            visualizerBars.forEach(bar => bar.classList.add('paused'));
+        });
+
+        // 初始化音量
+        audioPlayer.volume = 0.5;
+
+        // 页面加载时显示随机名言
+        window.onload = function() {
+            quote.textContent = `"${quotes[Math.floor(Math.random() * quotes.length)]}"`;
+            breathingCircle.classList.add('paused');
+            visualizerBars.forEach(bar => bar.classList.add('paused'));
+        };
+
+        // 键盘控制
+        document.addEventListener('keydown', function(e) {
+            if (e.code === 'Space' && e.target.tagName !== 'INPUT') {
+                e.preventDefault();
+                toggleBreathing();
+            }
+            if (e.code === 'KeyM') {
+                toggleMusicPlay();
+            }
+        });
+    </script>
+</body>
+</html>
